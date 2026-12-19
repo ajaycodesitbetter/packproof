@@ -34,6 +34,9 @@ export default function Home() {
               <br />
               agent need to <span className="u">do</span><span className="hl2">?</span>
             </h1>
+            <p className="oneline reveal-up">
+              Small skill packs for coding agents, with <b>the tests, the source and the licence</b> shown before you install.
+            </p>
           </div>
           <div className="hero-right">
             <span className="tape1"></span>
@@ -95,6 +98,7 @@ export default function Home() {
         <section className="journey">
           {steps.map((s, i) => (
             <div className="step" key={s.t}>
+              <span className="jtape" aria-hidden="true" />
               <span className="s-num">{i + 1}</span>
               <b>{s.t}</b>
               <p>{s.d}</p>

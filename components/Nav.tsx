@@ -14,8 +14,8 @@ export default function Nav({ active, searchQuery = "" }: { active?: string; sea
           <Link className={active === "packs" ? "active" : ""} href="/packs">Packs</Link>
           <Link className={active === "discover" ? "active" : ""} href="/discover">Discover <span className="nav-tag">unvetted</span></Link>
         </div>
+        <SearchBox defaultQuery={searchQuery} />
         <div className="nav-right">
-          <SearchBox defaultQuery={searchQuery} />
           <AuthButton />
         </div>
       </nav>

@@ -43,7 +43,8 @@ a { color: inherit; }
 .nav-links a { color: inherit; text-decoration: none; white-space: nowrap; }
 .nav-links a:hover { color: var(--ink); }
 .nav-links a.active { border-bottom: 2px solid var(--red); color: var(--ink); }
-.nav-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav > .searchbox { margin-left: auto; }
 .btn-sign { font-family: var(--font-special), "Special Elite", monospace; font-size: 13px; background: var(--ink); color: var(--paper); padding: 10px 20px; text-decoration: none; transform: rotate(1deg); box-shadow: 3px 3px 0 rgba(43, 36, 28, 0.3); white-space: nowrap; display: inline-block; }
 .savebtn { font-family: var(--font-jbmono), "JetBrains Mono", monospace; font-size: 11px; background: var(--card); border: 1.5px solid rgba(43, 36, 28, 0.55); padding: 8px 14px; cursor: pointer; box-shadow: 2px 2px 0 rgba(43, 36, 28, 0.2); color: var(--ink); }
 .savebtn:hover { border-color: var(--red); color: var(--red); }
@@ -62,8 +63,8 @@ main { position: relative; z-index: 2; flex: 1; padding: 0 44px; display: flex; 
 main { padding-bottom: 56px; }
 
 /* demo banner + sample stamps */
-.demo-banner { position: relative; z-index: 3; margin: 14px 44px 0; background: var(--gold); color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 rgba(43, 36, 28, 0.3); padding: 9px 16px; font-size: 12px; transform: rotate(-0.3deg); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.demo-banner .db-stamp { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--red); color: var(--paper); padding: 3px 9px; transform: rotate(-2deg); flex: none; }
+.demo-banner { position: relative; z-index: 3; margin: 12px 44px 0; background: rgba(217, 164, 65, 0.16); color: rgba(43, 36, 28, 0.92); border: 1px solid rgba(43, 36, 28, 0.3); box-shadow: 2px 2px 0 rgba(43, 36, 28, 0.1); padding: 8px 14px; font-size: 11.5px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.demo-banner .db-stamp { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; background: transparent; color: var(--red); border: 1px solid rgba(180, 67, 47, 0.7); padding: 2px 8px; flex: none; }
 .sample-chip { display: inline-block; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); border: 1.5px dashed var(--red); padding: 2px 7px; margin-left: 8px; vertical-align: 1px; }
 .sample-stamp { position: absolute; top: 10px; right: 14px; z-index: 4; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); border: 2px dashed var(--red); padding: 4px 10px; transform: rotate(3deg); background: rgba(239, 232, 218, 0.85); }
 
@@ -122,7 +123,7 @@ h1.hero .hl2 { background: var(--gold); padding: 0 12px; }
 .step:nth-child(3) { transform: rotate(0.5deg); }
 .s-num { font-size: 22px; color: var(--red); margin-right: 9px; }
 .step b { font-size: 15px; display: block; margin-top: 6px; font-weight: 400; }
-.step p { font-size: 11.5px; line-height: 1.5; margin-top: 5px; color: rgba(43, 36, 28, 0.75); }
+.step p { font-size: 12.5px; line-height: 1.55; margin-top: 5px; color: var(--ink); }
 
 /* ---------- inner pages ---------- */
 .crumb { margin-top: 34px; font-size: 11.5px; color: rgba(43, 36, 28, 0.78); font-family: var(--font-jbmono), "JetBrains Mono", monospace; }
@@ -218,13 +219,11 @@ table.ttasks { width: 100%; border-collapse: collapse; margin-top: 10px; }
   .sub { max-width: none; }
 }
 @media (max-width: 640px) {
-  .nav { gap: 12px; padding: 20px 20px 0; }
-  .nav-links { order: 3; width: 100%; gap: 10px 16px; font-size: 12.5px; flex-wrap: wrap; }
-  .nav-links a { padding: 10px 0; display: inline-block; }
-  .nav-right { margin-left: 0; order: 4; width: 100%; flex-wrap: wrap; }
-  .nav-right > span { flex: none; margin-left: auto; }
-  .nav-right .copybtn { white-space: nowrap; }
-  .searchbox { flex: 1 1 100%; order: 2; }
+  .nav { gap: 10px 12px; padding: 18px 20px 0; }
+  .nav-links { order: 2; width: 100%; gap: 6px 16px; font-size: 12.5px; flex-wrap: wrap; }
+  .nav-links a { padding: 8px 0; display: inline-block; }
+  .nav-right { margin-left: auto; order: 1; width: auto; flex-wrap: nowrap; }
+  .nav > .searchbox { order: 3; flex: 1 1 100%; margin-left: 0; }
   .searchbox .search { width: 100%; }
   .search { flex: 1; width: auto; padding: 12px 14px; }
   .search input { font-size: 14px; min-width: 0; }
@@ -574,4 +573,32 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   .job-grid { gap: 12px; margin-top: 14px; }
   .job-card { min-height: 0; padding: 14px 16px 12px; }
   .agent-row { margin-top: 18px; }
+}
+
+/* One plain sentence: what this site is, before any of the cleverness. */
+.oneline { font-size: 17px; line-height: 1.45; margin: 0 0 14px; color: var(--ink); }
+.oneline b { font-weight: 400; background: linear-gradient(transparent 62%, var(--gold-soft, #f2d79b) 62%); }
+
+/* Journey pieces read as cut paper that settles into place once. */
+.journey .step { padding-top: 22px; }
+.journey .step .jtape { position: absolute; top: -9px; left: 22px; width: 54px; height: 16px; background: var(--gold); opacity: .75; transform: rotate(-2.5deg); box-shadow: 0 1px 0 rgba(43,36,28,.15); }
+.journey .step:nth-child(2) .jtape { left: auto; right: 26px; transform: rotate(2deg); }
+.journey .step:nth-child(3) .jtape { left: 34px; transform: rotate(-1deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .journey .step { animation: pp-assemble 620ms cubic-bezier(.2,.9,.3,1) both; }
+  .journey .step:nth-child(1) { animation-delay: 60ms; }
+  .journey .step:nth-child(2) { animation-delay: 190ms; }
+  .journey .step:nth-child(3) { animation-delay: 320ms; }
+  .journey .step .jtape { animation: pp-tape 420ms ease-out both; }
+  .journey .step:nth-child(1) .jtape { animation-delay: 380ms; }
+  .journey .step:nth-child(2) .jtape { animation-delay: 500ms; }
+  .journey .step:nth-child(3) .jtape { animation-delay: 620ms; }
+}
+@keyframes pp-assemble {
+  from { opacity: 0; transform: translateY(16px) rotate(2.4deg) scale(.985); }
+  to   { opacity: 1; }
+}
+@keyframes pp-tape {
+  from { opacity: 0; transform: rotate(-6deg) scaleX(.4); }
+  to   { opacity: .75; }
 }
